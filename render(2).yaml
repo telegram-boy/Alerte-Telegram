@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bot-cotes
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_TOKEN
+        sync: false
+      - key: ODDS_API_KEY
+        sync: false
+      - key: ODDSPAPI_API_KEY
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: REGIONS
+        value: eu,uk
