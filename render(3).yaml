@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: bot-cotes
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_TOKEN
+        sync: false
+      - key: ODDS_API_KEY
+        sync: false
+      - key: ODDSPAPI_API_KEY
+        sync: false
+      - key: ODDFEEDS_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPOSITORY
+        value: telegram-boy/Alerte-Telegram
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_STATE_PATH
+        value: data/bet_alert_state.json
+      - key: OWNER_ID
+        sync: false
+      - key: REGIONS
+        value: eu,uk
